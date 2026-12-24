@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 710 590" fill="none">
+<defs>
+<radialGradient id="halo"><stop stop-color="#ff5c12" stop-opacity=".46"/><stop offset="1" stop-color="#e64d0e" stop-opacity="0"/></radialGradient>
+<linearGradient id="steel" x1="0" y1="0" x2=".95" y2=".2"><stop stop-color="#16181e"/><stop offset=".19" stop-color="#3e434b"/><stop offset=".5" stop-color="#1b1c23"/><stop offset="1" stop-color="#101013"/></linearGradient>
+<linearGradient id="edge"><stop stop-color="#48444a"/><stop offset=".03" stop-color="#1a1b20"/><stop offset=".45" stop-color="#303138"/><stop offset=".49" stop-color="#484950"/><stop offset=".52" stop-color="#24242b"/><stop offset=".96" stop-color="#0f1115"/><stop offset="1" stop-color="#414149"/></linearGradient>
+<linearGradient id="wire"><stop stop-color="#8a3f14"/><stop offset=".04" stop-color="#ff822c"/><stop offset=".48" stop-color="#ff7534"/><stop offset=".52" stop-color="#ffd0a2"/><stop offset=".62" stop-color="#ff8034"/><stop offset="1" stop-color="#a93a1a"/></linearGradient>
+<linearGradient id="surface" x2=".35" y2="1"><stop stop-color="#b1330d"/><stop offset=".53" stop-color="#ff6820"/><stop offset="1" stop-color="#ffb271"/></linearGradient>
+<linearGradient id="rims" x2=".5" y2="1"><stop stop-color="#dedee0"/><stop offset=".29" stop-color="#535356"/><stop offset=".74" stop-color="#a09a92"/><stop offset="1" stop-color="#454344"/></linearGradient>
+<pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r=".9" fill="#f1e6df" opacity=".28"/></pattern>
+<pattern id="stamp" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r=".93" fill="#1b0b07" opacity=".5"/></pattern>
+<radialGradient id="fade"><stop stop-color="white"/><stop offset=".66" stop-color="white"/><stop offset="1"/></radialGradient>
+<mask id="mask"><rect width="710" height="590" fill="url(#fade)"/></mask>
+<filter id="blur" x="-40%" y="-75%" width="180%" height="250%"><feGaussianBlur stdDeviation="9"/></filter>
+<path id="tile" d="M-195-12-25-103Q0-116 25-103L195-12Q217 0 195 12L25 103Q0 116-25 103L-195 12Q-217 0-195-12Z"/>
+<path id="side" d="M-206 0Q-206 7-195 12L-25 103Q0 116 25 103L195 12Q206 7 206 0V27Q206 34 195 39L25 130Q0 143-25 130L-195 39Q-206 34-206 27Z"/>
+<g id="plate">
+<use href="#side" fill="url(#edge)" stroke="#686770" stroke-width=".9"/>
+<use href="#tile" fill="url(#steel)" stroke="url(#rims)" stroke-width="1.6"/>
+<use href="#tile" transform="scale(.94)" stroke="#111216" stroke-width="2"/>
+<use href="#tile" transform="scale(.91)" fill="#1a1b1e" stroke="#55565b"/>
+<use href="#tile" transform="scale(.9)" fill="url(#stamp)"/>
+<g transform="translate(-173,34) skewY(28)" stroke="#88888c" stroke-width="2.4"><path d="M0 0v10M6 0v10M12 0v10M18 0v10M24 0v10M30 0v10M36 0v10M42 0v10M48 0v10M54 0v10M60 0v10M66 0v10M72 0v10M78 0v10"/></g>
+<path d="m63 89 41-22" stroke="#111216" stroke-width="7" stroke-linecap="round"/>
+<path d="m63 89 41-22" stroke="#ff8134" stroke-width="2.3" stroke-linecap="round"/>
+<g fill="#ff985d"><circle cx="141" cy="47" r="2.1"/><circle cx="151" cy="42" r="2.1"/><circle cx="161" cy="37" r="2.1"/></g>
+</g>
+<g id="core">
+<use href="#tile" fill="url(#surface)" stroke="#ff7b31" stroke-width="9" filter="url(#blur)" opacity=".7"/>
+<use href="#side" fill="url(#wire)" stroke="#ff9e51" stroke-width="1.4"/>
+<use href="#tile" fill="#ff873d" stroke="#ffb45e" stroke-width="2"/>
+<path d="M-205 12Q-206 19-195 24L-25 115Q0 128 25 115L195 24Q206 19 206 12" stroke="#ffebbe" stroke-width="3"/>
+</g>
+</defs>
+<rect width="710" height="590" fill="url(#dots)" mask="url(#mask)"/>
+<ellipse cx="326" cy="309" rx="316" ry="271" fill="url(#halo)" opacity=".53"/>
+<g mask="url(#mask)" stroke="#87868e" opacity=".32" stroke-width="1" stroke-dasharray="5 6">
+<path d="m-90 237 730 390M-90 103l730 390M52 26l660 352M225-11l530 282M760 208 30 598M760 69 30 459M626 2 10 331M397-7-10 210"/>
+<path d="M325 0v590M118 60v475M530 52v456"/>
+</g>
+<g transform="translate(317 433)">
+<use href="#tile" stroke="#7c4931" opacity=".77"/><use href="#tile" transform="scale(1.12)" stroke="#805747" stroke-dasharray="3 7"/>
+<use href="#tile" transform="scale(.85)" fill="#080808" filter="url(#blur)"/>
+</g>
+<g stroke="#f47b35" stroke-width="1.5"><path d="M494 188h33q10 0 18-8l33-33q7-7 17-7h33M492 296h130M495 399h36q8 0 15 7l32 32q8 8 17 8h33" opacity=".76"/>
+<path d="M0 284h137M0 297h137M0 310h137" opacity=".55"/></g>
+<g fill="#ff985d"><circle cx="597" cy="140" r="3"/><circle cx="597" cy="296" r="3"/><circle cx="597" cy="446" r="3"/></g>
+<g transform="translate(317 372)"><use href="#plate"/></g>
+<g transform="translate(317 329) scale(.89)"><use href="#core"/></g>
+<g transform="translate(317 277)"><use href="#plate"/></g>
+<g transform="translate(317 235) scale(.89)"><use href="#core"/></g>
+<g transform="translate(317 182)">
+<use href="#plate"/>
+<use href="#tile" transform="scale(.84)" stroke="#ff7028" fill="url(#surface)" filter="url(#blur)" opacity=".88"/>
+<use href="#tile" transform="scale(.82)" stroke="#ffd09d" stroke-width="2.5" fill="url(#surface)"/>
+<use href="#tile" transform="scale(.79)" stroke="#ffcc9d" stroke-width="1.4"/>
+<use href="#tile" transform="scale(.79)" fill="url(#stamp)" opacity=".21"/>
+<g transform="matrix(1 .53 -1 .53 0 0)" fill="#fff1da">
+<path d="M-54-30 0-56 54-30 0-4Z"/>
+<path stroke="#fff1da" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M-49-6 0 18 49-6M-49 18 0 42 49 18"/>
+</g>
+</g>
+<g fill="#ffaf70" font-family="monospace" font-size="16"><text x="24" y="268">API</text></g>
+<g fill="#f0eded" font-weight="bold" font-family="system-ui,sans-serif" font-size="18">
+<text x="588" y="126">MCP</text><text x="588" y="281">CLI</text><text x="588" y="432">Skill</text></g>
+<g fill="#ff8a4b" opacity=".9">
+<path d="M76 125h12m-6-6v12M548 502h12m-6-6v12M460 55h12m-6-6v12M60 426h12m-6-6v12" stroke="#d6b2a0" stroke-width="1.3"/>
+</g>
+</svg>

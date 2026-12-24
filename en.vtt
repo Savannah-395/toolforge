@@ -1,0 +1,52 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.250
+One inventory API, six selected endpoints.
+
+00:00:03.250 --> 00:00:05.750
+Preview a ready-to-run CLI command.
+
+00:00:05.750 --> 00:00:08.250
+The Skill tells an agent which arguments to supply.
+
+00:00:08.250 --> 00:00:11.000
+The same fields become an MCP tool schema.
+
+00:00:11.000 --> 00:00:13.500
+Choose the POST operation to adjust stock.
+
+00:00:13.500 --> 00:00:15.750
+Try a five-unit increase in the local demo.
+
+00:00:15.750 --> 00:00:18.500
+Inspect the request before sending it.
+
+00:00:18.500 --> 00:00:21.250
+Confirm this write to the local inventory API.
+
+00:00:21.250 --> 00:00:24.500
+The response shows 250 units, up from 245.
+
+00:00:24.500 --> 00:00:26.750
+Control access for each tool separately.
+
+00:00:26.750 --> 00:00:29.500
+Exclude this write from the Skill. Keep it in the CLI and MCP.
+
+00:00:29.500 --> 00:00:31.750
+Replay the saved calls against version 2.
+
+00:00:31.750 --> 00:00:35.000
+The old call fails because warehouse is now required.
+
+00:00:35.000 --> 00:00:38.000
+Export six MCP tools, six CLI commands and five Skill operations.
+
+00:00:38.000 --> 00:00:39.500
+Extract the ZIP on the client machine.
+
+00:00:39.500 --> 00:00:42.000
+Pick a client and enter the extracted folder.
+
+00:00:42.000 --> 00:00:45.250
+Download the Codex configuration. Calls start in preview mode.

@@ -1,0 +1,62 @@
+{
+  "name": "toolforge-local",
+  "version": "1.0.0",
+  "description": "Generate a policy-controlled CLI, MCP server and Agent Skill from OpenAPI, Swagger or cURL.",
+  "keywords": ["openapi", "swagger", "mcp", "cli", "agent-skills", "curl"],
+  "license": "Apache-2.0",
+  "homepage": "https://savannah-395.github.io/toolforge/",
+  "repository": {"type":"git","url":"git+https://github.com/Savannah-395/toolforge.git"},
+  "bugs": "https://github.com/Savannah-395/toolforge/issues",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "toolforge": "./dist/toolforge.cjs"
+  },
+  "files": [
+    "dist/toolforge.cjs",
+    "dist/runtime.cjs",
+    "dist/studio.html",
+    "dist/LICENSES.txt",
+    "docs/*.md",
+    "docs/banner.svg",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "examples",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc --noEmit && node scripts/build.mjs",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "demo": "node dist/toolforge.cjs demo",
+    "site": "npm run build && node scripts/site.mjs",
+    "studio": "node dist/toolforge.cjs studio",
+    "release": "npm run build && node scripts/release.mjs",
+    "prepack": "npm run build",
+    "format:check": "prettier --check src scripts test web site",
+    "format": "prettier --write src scripts test web site",
+    "test:offline": "npm run build && node --test test/core.test.mjs test/imports.test.mjs",
+    "test:studio": "npm run site && node --test test/studio.e2e.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/geist": "5.3.1",
+    "@fontsource-variable/geist-mono": "5.3.1",
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "@tabler/icons-react": "3.61.0",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "commander": "14.0.3",
+    "esbuild": "0.27.7",
+    "fflate": "0.8.4",
+    "playwright-core": "1.54.2",
+    "prettier": "3.10.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "5.9.3",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  }
+}

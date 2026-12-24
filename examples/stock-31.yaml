@@ -1,0 +1,40 @@
+openapi: 3.1.1
+info: {title: Stock API, version: 3.1.0}
+paths:
+  /stock/{sku}:
+    parameters:
+      - name: sku
+        in: path
+        required: true
+        schema: {type: string}
+    get:
+      operationId: getStock
+      summary: 查询库存
+      parameters:
+        - name: warehouse
+          in: query
+          schema: {anyOf: [{type: string}, {type: 'null'}]}
+      responses:
+        '200': {description: Current inventory}
+    post:
+      operationId: adjustStock
+      summary: 调整库存数量
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Adjustment'
+      responses:
+        '200': {description: Updated inventory}
+components:
+  schemas:
+    Adjustment:
+      type: object
+      required: [delta, unit]
+      additionalProperties: false
+      properties:
+        delta: {type: integer, exclusiveMinimum: -100, exclusiveMaximum: 100}
+        unit: {const: pcs}
+        note: {type: [string, 'null']}
+        operator: {anyOf: [{type: string}, {type: 'null'}]}

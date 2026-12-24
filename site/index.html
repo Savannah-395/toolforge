@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0b0c0e" />
+    <title>ToolForge — One API. Three tools.</title>
+    <meta
+      name="description"
+      content="Generate an MCP server, a CLI and an Agent Skill from OpenAPI, Swagger or cURL. Preview requests locally and check for breaking changes."
+    />
+    <meta property="og:title" content="ToolForge — One API. Three tools." />
+    <meta
+      property="og:description"
+      content="Turn your API into tools for agents. Preview requests, review permissions and catch breaking changes."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://savannah-395.github.io/toolforge/" />
+    <meta property="og:image" content="https://savannah-395.github.io/toolforge/cover.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="mark.svg" />
+    <link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="samples.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <svg class="glyphs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="github" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56l-.02-2.15c-3.21.7-3.89-1.36-3.89-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.11-.75.41-1.26.74-1.55-2.56-.29-5.26-1.28-5.26-5.71 0-1.26.45-2.29 1.19-3.1-.12-.29-.51-1.47.11-3.06 0 0 .97-.31 3.17 1.19a10.94 10.94 0 0 1 5.77 0c2.2-1.5 3.17-1.19 3.17-1.19.63 1.59.23 2.77.12 3.06.74.81 1.18 1.84 1.18 3.1 0 4.44-2.7 5.41-5.28 5.7.42.36.79 1.06.79 2.15l-.01 3.16c0 .31.21.68.79.56A11.5 11.5 0 0 0 12 .8Z"
+        />
+      </symbol>
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="13" height="13" rx="3" />
+        <path d="M15 5v-1a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8a2 2 0 0 0 2 2h1" />
+      </symbol>
+      <symbol id="play" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M6 4q0-2 2-1l13 8q1.6 1 0 2L8 21q-2 1-2-1Z" stroke="none" />
+      </symbol>
+      <symbol id="command" viewBox="0 0 24 24"><path d="m5 6 6 6-6 6m8 0h7" /></symbol>
+      <symbol id="world" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.5" />
+        <ellipse cx="12" cy="12" rx="4" ry="9.5" />
+        <path d="M3 12h18" />
+      </symbol>
+    </svg>
+    <header>
+      <a href="./" class="brand"><img src="mark.svg" width="34" height="34" alt="" />ToolForge</a>
+      <nav id="nav">
+        <a data-zh="生成示例" href="#outputs">Outputs</a><a href="#demo" data-zh="演示">Demo</a
+        ><a href="#install" data-zh="安装">Install</a
+        ><a
+          class="docs"
+          href="https://github.com/Savannah-395/toolforge/blob/main/docs/guide.md"
+          data-zh="文档"
+          >Docs</a
+        >
+      </nav>
+      <div class="actions">
+        <button id="language" title="English / 简体中文">
+          <svg><use href="#world" /></svg><span>中文</span></button
+        ><a class="repo" href="https://github.com/Savannah-395/toolforge" aria-label="GitHub"
+          ><svg><use href="#github" /></svg><span>GitHub</span></a
+        ><button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu">
+          <i></i><i></i>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="intro">
+          <a class="eyebrow" href="https://github.com/Savannah-395/toolforge/releases/tag/v1.0.0"
+            ><span>v1.0.0</span><b data-zh="开源项目 · Apache 2.0">Open source · Apache 2.0</b></a
+          >
+          <h1>
+            <span data-zh="一份 API，">One API.</span
+            ><strong data-zh="三种工具。">Three tools.</strong>
+          </h1>
+          <p
+            data-zh="从 OpenAPI、Swagger 或 cURL 生成 MCP 服务、CLI 和 Agent Skill。先在本机预览请求，再决定是否发送。"
+          >
+            Turn OpenAPI, Swagger or cURL into an MCP server, a CLI and an Agent Skill. Preview each
+            request before it leaves your machine.
+          </p>
+          <div class="buttons">
+            <a class="primary" href="studio.html"
+              ><span data-zh="打开工作台">Open Studio</span
+              ><i
+                ><svg><use href="#command" /></svg></i
+            ></a>
+            <a class="watch" href="#demo"
+              ><svg><use href="#play" /></svg><span data-zh="观看演示">Watch demo</span
+              ><small>0:49</small></a
+            >
+          </div>
+        </div>
+        <div class="art">
+          <img
+            src="forge.svg"
+            width="710"
+            height="590"
+            alt="One API powers an MCP server, CLI and Skill."
+            fetchpriority="high"
+          /><i></i><i></i><i></i>
+        </div>
+      </section>
+      <div class="client-strip">
+        <span data-zh="内置客户端配置">Client presets</span>
+        <div>
+          <b>Codex</b><b>Claude Desktop</b><b>Claude Code</b><b>Cursor</b><b>VS Code</b
+          ><b>OpenClaw</b>
+        </div>
+      </div>
+      <section class="split show" id="outputs">
+        <div class="text">
+          <span class="kicker" data-zh="实际生成结果">Generated output</span>
+          <h2 data-zh="同一个库存查询，试试三个入口。">One stock lookup, three ways to call it.</h2>
+          <p
+            data-zh="用示例接口查询商品 A001 的库存。切换下方选项，查看工具定义、命令和 Skill 文档。"
+          >
+            Look up SKU A001 in the inventory API. Switch outputs to inspect the generated schema,
+            command and Skill reference.
+          </p>
+          <div class="switcher" id="tools" role="group" aria-label="Output">
+            <button aria-pressed="true">MCP</button><button aria-pressed="false">CLI</button
+            ><button aria-pressed="false">Agent Skill</button>
+          </div>
+        </div>
+        <div class="shell">
+          <div class="screen">
+            <div class="bar">
+              <b>GET</b><code>/stock/{sku}</code
+              ><button class="copy" data-target="source">
+                <svg><use href="#copy" /></svg><span data-zh="复制">Copy</span>
+              </button>
+            </div>
+            <pre tabindex="0" id="source"></pre>
+            <div class="status">
+              <code id="filename"></code><span data-zh="仅预览">Preview only</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="show" id="demo">
+        <div class="movie-head">
+          <div>
+            <span class="kicker" data-zh="工作台实操">Studio walkthrough</span>
+            <h2 data-zh="从接口到工具包。">From spec to bundle.</h2>
+          </div>
+          <p data-zh="确认一次库存写入，收紧 Skill 权限，再找到新版 API 中变成必填的仓库参数。">
+            Confirm a stock adjustment, limit Skill access and catch a missing warehouse field
+            before an upgrade.
+          </p>
+        </div>
+        <div class="shell">
+          <div class="movie">
+            <video
+              id="video"
+              controls
+              playsinline
+              preload="none"
+              poster="studio.png"
+              width="1920"
+              height="1080"
+              aria-label="ToolForge Studio"
+            >
+              <source src="demo.mp4" type="video/mp4" />
+              <track kind="captions" src="en.vtt" srclang="en" label="English" />
+              <track kind="captions" src="zh.vtt" srclang="zh" label="中文" />
+            </video>
+            <button class="start" aria-label="Play demo">
+              <svg><use href="#play" /></svg>
+            </button>
+          </div>
+        </div>
+        <div class="chapters">
+          <button data-time="0" data-zh="预览工具">Tool previews</button
+          ><button data-time="13.5" data-zh="调试请求">Request lab</button
+          ><button data-time="24.5" data-zh="权限">Permissions</button
+          ><button data-time="29.5" data-zh="对比版本">Upgrade check</button
+          ><button data-time="35" data-zh="导出与接入">Export &amp; connect</button
+          ><a href="demo.mp4" download="ToolForge-Demo.mp4" data-zh="下载 MP4">Download MP4</a>
+        </div>
+      </section>
+      <section id="install" class="split show">
+        <div class="text">
+          <span class="kicker" data-zh="本机运行">Run locally</span>
+          <h2 data-zh="启动你自己的工作台。">Launch your own Studio.</h2>
+          <p
+            data-zh="npx 会下载 GitHub 发行包，需要 Node.js 22 或更高版本。Docker 用户可以在仓库根目录启动 Compose。"
+          >
+            Use Node.js 22+ to run the GitHub release with npx. For Docker, run Compose from the
+            repository root.
+          </p>
+          <a
+            class="download"
+            href="https://github.com/Savannah-395/toolforge/releases/tag/v1.0.0"
+            data-zh="查看全部 v1.0.0 发行文件"
+            >All v1.0.0 downloads</a
+          >
+        </div>
+        <div class="shell">
+          <div class="screen run">
+            <div class="bar">
+              <div class="switcher" id="modes" role="group" aria-label="Installation">
+                <button aria-pressed="true">npx</button><button aria-pressed="false">Docker</button
+                ><button aria-pressed="false" data-zh="源码">Source</button>
+              </div>
+              <button class="copy" data-target="cmd">
+                <svg><use href="#copy" /></svg><span data-zh="复制">Copy</span>
+              </button>
+            </div>
+            <pre tabindex="0" id="cmd">
+npx --yes https://github.com/Savannah-395/toolforge/releases/download/v1.0.0/toolforge-local-1.0.0.tgz studio</pre>
+            <div class="status"><code>http://127.0.0.1:4173</code><span>Ctrl + C</span></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="./"><img src="mark.svg" width="30" height="30" alt="" />ToolForge</a
+      ><a href="https://github.com/Savannah-395/toolforge">GitHub</a
+      ><a
+        class="docs"
+        href="https://github.com/Savannah-395/toolforge/blob/main/docs/guide.md"
+        data-zh="使用指南"
+        >Guide</a
+      ><a
+        href="https://github.com/Savannah-395/toolforge/blob/main/docs/clients.md"
+        data-zh="客户端接入"
+        >Clients</a
+      ><a href="https://github.com/Savannah-395/toolforge/blob/main/LICENSE">Apache 2.0</a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "get-stock": {"mode": "allow", "mcp": true, "cli": true, "skill": true},
+  "adjust-stock": {"mode": "confirm", "mcp": true, "cli": true, "skill": false},
+  "set-stock": {"mode": "preview", "mcp": false, "cli": true, "skill": true},
+  "update-stock": {"mode": "confirm", "mcp": false, "cli": true, "skill": false},
+  "delete-stock": {"mode": "deny"}
+}

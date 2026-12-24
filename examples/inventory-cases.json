@@ -1,0 +1,12 @@
+[
+  {
+    "operation": "get-stock",
+    "input": { "sku": "A001", "warehouse": "WH01", "x-tenant-id": "T01" },
+    "expected": {
+      "method": "GET",
+      "path": "/stock/A001?warehouse=WH01",
+      "headers": { "X-Tenant-Id": "T01" },
+      "bearer": false
+    }
+  }
+]

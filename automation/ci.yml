@@ -1,0 +1,66 @@
+name: Build and test
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run format:check
+      - run: npm test
+      - run: npm run demo
+      - run: node scripts/site.mjs
+      - name: Verify Studio in Chrome
+        if: matrix.node == 22
+        run: node --test test/studio.e2e.mjs
+      - name: Build local distributions and check the archive
+        if: matrix.node == 22
+        run: |
+          npm run release
+          cd release
+          sha256sum -c SHA256SUMS
+          unzip -q ToolForge-v*.zip
+          node ToolForge/dist/toolforge.cjs demo
+          node demo/setup.cjs codex
+      - uses: actions/upload-artifact@v4
+        if: matrix.node == 22
+        with:
+          name: ToolForge
+          path: |
+            release/*.tgz
+            release/*.zip
+            release/*.html
+            release/*.mp4
+            release/SHA256SUMS
+          if-no-files-found: error
+  docker:
+    runs-on: ubuntu-latest
+    env:
+      TOOLFORGE_PORT: "4180"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and start Studio
+        run: |
+          docker compose config --quiet
+          docker compose up --build --detach --wait --wait-timeout 90
+      - name: Verify health, mapped port and origin checks
+        run: |
+          url=http://127.0.0.1:$TOOLFORGE_PORT
+          curl -fsS "$url/healthz" | grep -F '"ok":true'
+          curl -fsS "$url/" -o /tmp/studio.html
+          grep -Fq 'ToolForge Studio' /tmp/studio.html
+          curl -fsS -H "Origin: $url" -H 'X-ToolForge: studio' "$url/__tf/config" -o /dev/null
+          test "$(curl -s -w '%{http_code}' -o /dev/null -H 'Host: other.invalid' "$url/")" = 403
+      - if: failure()
+        run: docker compose logs
+      - if: always()
+        run: docker compose down

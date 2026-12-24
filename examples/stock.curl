@@ -1,0 +1,5 @@
+curl 'https://api.example.com/stock/A001?warehouse=WH01' \
+  -X POST \
+  -H 'Content-Type: application/json' \
+  -H 'X-Tenant-Id: T01' \
+  --data-raw '{"delta":5}'

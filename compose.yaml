@@ -1,0 +1,13 @@
+services:
+  studio:
+    build:
+      context: .
+    image: toolforge-studio:1.0.0
+    environment:
+      TOOLFORGE_PUBLIC_PORT: "${TOOLFORGE_PORT:-4173}"
+    ports:
+      - "127.0.0.1:${TOOLFORGE_PORT:-4173}:4173"
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]

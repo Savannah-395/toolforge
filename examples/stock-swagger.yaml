@@ -1,0 +1,40 @@
+swagger: '2.0'
+info: {title: Stock API, version: 2.0.0}
+basePath: /v2
+consumes: [application/json]
+securityDefinitions:
+  key: {type: apiKey, in: header, name: X-API-Key}
+security:
+  - key: []
+paths:
+  /stock/{sku}:
+    parameters:
+      - $ref: '#/parameters/Sku'
+    get:
+      operationId: getStock
+      summary: 查询库存
+      parameters:
+        - name: warehouse
+          in: query
+          type: string
+      responses:
+        '200': {description: Current stock}
+    post:
+      operationId: adjustStock
+      summary: 调整库存数量
+      parameters:
+        - name: stock
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/Adjustment'
+      responses:
+        '200': {description: Adjusted stock}
+parameters:
+  Sku: {name: sku, in: path, type: string, required: true}
+definitions:
+  Adjustment:
+    type: object
+    required: [delta]
+    properties:
+      delta: {type: integer}

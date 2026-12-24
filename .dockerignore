@@ -1,0 +1,15 @@
+**
+!package.json
+!package-lock.json
+!tsconfig.json
+!LICENSE
+!scripts/
+!scripts/**
+!web/
+!web/**
+!src/
+!src/**
+!examples/
+!examples/**
+**/.env*
+**/.DS_Store

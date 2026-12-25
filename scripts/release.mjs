@@ -41,8 +41,10 @@ add(tar, dest(tar));
 writeFileSync(dest(zip), zipSync(files, { level: 7 }));
 copyFileSync('dist/studio.html', dest(html));
 const movie = 'ToolForge-Demo.mp4';
+const chineseMovie = 'ToolForge-Demo-ZH.mp4';
 copyFileSync('site/demo.mp4', dest(movie));
-const checksums = [zip, tar, html, movie]
+copyFileSync('site/demo-zh.mp4', dest(chineseMovie));
+const checksums = [zip, tar, html, movie, chineseMovie]
   .map(
     (file) =>
       createHash('sha256')

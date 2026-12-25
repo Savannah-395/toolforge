@@ -536,7 +536,7 @@ test(
       if (url.origin !== origin || !/^[\w.-]+$/.test(file)) return route.abort();
       if (file === 'favicon.ico') return route.fulfill({ status: 204 });
       // Browsers seek by byte range when jumping straight to a chapter.
-      if (file === 'demo.mp4' && route.request().headers().range) {
+      if (['demo.mp4', 'demo-zh.mp4'].includes(file) && route.request().headers().range) {
         const bytes = readFileSync(resolve('public', file));
         const [, from, to] = route
           .request()
@@ -601,9 +601,42 @@ test(
         await video.evaluate((v) => Array.from(v.textTracks, (track) => track.language)),
         ['en', 'zh'],
       );
+      const link = p.locator('.chapters a');
+      assert.equal(await link.getAttribute('download'), 'ToolForge-Demo-EN.mp4');
+      await p.locator('#language').click();
+      await p.waitForFunction(() => {
+        const v = document.querySelector('video');
+        return (
+          v.currentSrc.endsWith('/demo-zh.mp4') &&
+          v.currentTime > 24.5 &&
+          !v.paused &&
+          v.readyState >= 2
+        );
+      });
+      assert.match(await p.locator('#audio-info').innerText(), /中文旁白/);
+      assert.equal(await link.getAttribute('download'), 'ToolForge-Demo-ZH.mp4');
+      assert.equal(await video.evaluate((v) => v.currentSrc), await link.evaluate((a) => a.href));
+      const pausedAt = await video.evaluate((v) => {
+        v.pause();
+        return v.currentTime;
+      });
+      await p.locator('#language').click();
+      await p.waitForFunction((position) => {
+        const v = document.querySelector('video');
+        return (
+          new URL(v.currentSrc || location.href).pathname.endsWith('/demo.mp4') &&
+          v.paused &&
+          Math.abs(v.currentTime - position) < 0.1
+        );
+      }, pausedAt);
+      assert.equal(await link.getAttribute('download'), 'ToolForge-Demo-EN.mp4');
     }
     await p.setViewportSize({ width: 375, height: 810 });
     await p.locator('#language').click();
+    await p.goto(origin + '/toolforge/?lang=zh#demo');
+    assert.equal(await p.locator('video').getAttribute('src'), 'demo-zh.mp4');
+    assert.equal(await p.locator('.chapters a').getAttribute('href'), 'demo-zh.mp4');
+    assert.ok(await p.locator('video').evaluate((v) => v.paused));
     await p.locator('#menu').click();
     await p.locator('nav a[href="#install"]').click();
     assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));

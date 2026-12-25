@@ -57,6 +57,7 @@ for (const file of [
   'forge.svg',
   'mark.svg',
   'demo.mp4',
+  'demo-zh.mp4',
   'en.vtt',
   'zh.vtt',
   'cover.png',

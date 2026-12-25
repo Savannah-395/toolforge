@@ -2,9 +2,30 @@ const one = (selector) => document.querySelector(selector);
 const all = (selector) => Array.from(document.querySelectorAll(selector));
 const locale = one('#language');
 const translations = all('[data-zh]').map((e) => [e, e.textContent]);
+const video = one('video');
+const start = one('.start');
+const download = one('.chapters a');
+const englishDemo = video.getAttribute('src');
+let pendingTime;
+video.onloadedmetadata = () => {
+  if (pendingTime !== undefined) video.currentTime = pendingTime;
+  pendingTime = undefined;
+};
+function chooseDemo(chinese) {
+  const src = chinese ? video.dataset.zhSrc : englishDemo;
+  if (video.getAttribute('src') === src) return;
+  const resume = !video.paused && !video.ended;
+  pendingTime = video.ended ? 0 : (pendingTime ?? video.currentTime);
+  if (pendingTime > 0) video.preload = 'metadata';
+  video.src = src;
+  download.href = src;
+  download.download = chinese ? 'ToolForge-Demo-ZH.mp4' : 'ToolForge-Demo-EN.mp4';
+  if (resume) play();
+}
 let zh = false;
 function chooseLanguage(next) {
   zh = next;
+  chooseDemo(zh);
   document.documentElement.lang = next ? 'zh-CN' : 'en';
   document.title = next ? 'ToolForge — 一份 API，三种工具。' : 'ToolForge — One API. Three tools.';
   translations.forEach(([el, en]) => (el.textContent = next ? el.dataset.zh : en));
@@ -104,26 +125,17 @@ for (const button of all('.copy')) {
     }, 1700);
   };
 }
-const video = one('video'),
-  start = one('.start');
-const play = async (time) => {
+async function play(time) {
   try {
     if (time !== undefined) {
       if (video.readyState >= 1) video.currentTime = time;
-      else
-        video.addEventListener(
-          'loadedmetadata',
-          () => {
-            video.currentTime = time;
-          },
-          { once: true },
-        );
+      else pendingTime = time;
     }
     await video.play();
-  } catch {
-    start.hidden = false;
+  } catch (error) {
+    if (error.name !== 'AbortError') start.hidden = false;
   }
-};
+}
 start.onclick = () => play();
 video.onplay = () => (start.hidden = true);
 video.onended = () => (start.hidden = false);

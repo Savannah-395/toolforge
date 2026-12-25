@@ -22,7 +22,7 @@
     <link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="style.css" />
     <script defer src="samples.js"></script>
-    <script defer src="app.js"></script>
+    <script defer src="app.js?v=bilingual"></script>
   </head>
   <body>
     <svg class="glyphs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -147,7 +147,7 @@
       <section class="show" id="demo">
         <div class="movie-head">
           <div>
-            <span id="audio-info" class="kicker" data-zh="英文旁白 · 中英双语字幕"
+            <span id="audio-info" class="kicker" data-zh="中文旁白 · 中英双语字幕"
               >English narration · EN / ZH captions</span
             >
             <h2 data-zh="从接口到工具包。">From spec to bundle.</h2>
@@ -164,15 +164,16 @@
               controls
               playsinline
               preload="none"
+              src="demo.mp4?v=narrated"
+              data-zh-src="demo-zh.mp4"
               poster="studio.png"
               width="1920"
               height="1080"
               aria-label="ToolForge Studio"
               aria-describedby="audio-info"
             >
-              <source src="demo.mp4?v=narrated" type="video/mp4" />
               <track kind="captions" src="en.vtt?v=narrated" srclang="en" label="English" />
-              <track kind="captions" src="zh.vtt?v=narrated" srclang="zh" label="中文" />
+              <track kind="captions" src="zh.vtt?v=bilingual" srclang="zh" label="中文" />
             </video>
             <button class="start" aria-label="Play demo">
               <svg><use href="#play" /></svg>

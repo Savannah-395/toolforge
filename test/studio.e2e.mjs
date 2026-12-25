@@ -580,6 +580,27 @@ test(
           document.querySelector('video').readyState >= 2,
       );
       assert.equal(await p.locator('video').evaluate((v) => Math.round(v.duration)), 49);
+      const video = p.locator('video');
+      assert.equal(
+        await video.evaluate((v) => v.currentSrc),
+        await p.locator('.chapters a').evaluate((a) => a.href),
+      );
+      assert.ok(await video.evaluate((v) => !v.muted && v.volume > 0));
+      await p.waitForFunction(
+        () => document.querySelector('video').webkitAudioDecodedByteCount > 0,
+      );
+      await video.evaluate((v) => {
+        for (const track of v.textTracks) track.mode = 'hidden';
+      });
+      await p.waitForFunction(() =>
+        Array.from(document.querySelector('video').textTracks).every(
+          (track) => track.cues?.length > 0,
+        ),
+      );
+      assert.deepEqual(
+        await video.evaluate((v) => Array.from(v.textTracks, (track) => track.language)),
+        ['en', 'zh'],
+      );
     }
     await p.setViewportSize({ width: 375, height: 810 });
     await p.locator('#language').click();

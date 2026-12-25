@@ -1,52 +1,62 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:03.250
-One inventory API, six selected endpoints.
+00:00:00.000 --> 00:00:03.250 line:5%
+[Upbeat electronic music]
+In ToolForge, select six inventory endpoints.
 
-00:00:03.250 --> 00:00:05.750
-Preview a ready-to-run CLI command.
+00:00:03.350 --> 00:00:05.700 line:5%
+You get a ready-to-run command,
 
-00:00:05.750 --> 00:00:08.250
-The Skill tells an agent which arguments to supply.
+00:00:05.720 --> 00:00:08.160 line:5%
+a Skill that explains each argument,
 
-00:00:08.250 --> 00:00:11.000
-The same fields become an MCP tool schema.
+00:00:08.200 --> 00:00:10.940 line:5%
+and matching MCP tools.
 
-00:00:11.000 --> 00:00:13.500
-Choose the POST operation to adjust stock.
+00:00:11.000 --> 00:00:12.600 line:5%
+Let’s try a real update.
 
-00:00:13.500 --> 00:00:15.750
-Try a five-unit increase in the local demo.
+00:00:12.650 --> 00:00:15.720 line:5%
+Choose the stock adjustment
+and add five units.
 
-00:00:15.750 --> 00:00:18.500
-Inspect the request before sending it.
+00:00:15.780 --> 00:00:17.140 line:5%
+Preview the request,
 
-00:00:18.500 --> 00:00:21.250
-Confirm this write to the local inventory API.
+00:00:17.170 --> 00:00:21.110 line:5%
+then confirm the write
+to your local demo server.
 
-00:00:21.250 --> 00:00:24.500
-The response shows 250 units, up from 245.
+00:00:21.150 --> 00:00:24.510 line:5%
+Stock goes from 245 to 250.
 
-00:00:24.500 --> 00:00:26.750
-Control access for each tool separately.
+00:00:24.610 --> 00:00:26.870 line:5%
+Now block that write in the Skill,
 
-00:00:26.750 --> 00:00:29.500
-Exclude this write from the Skill. Keep it in the CLI and MCP.
+00:00:26.940 --> 00:00:29.430 line:5%
+but keep it in the CLI and MCP.
 
-00:00:29.500 --> 00:00:31.750
-Replay the saved calls against version 2.
+00:00:29.510 --> 00:00:31.820 line:5%
+Replay those calls against version two.
 
-00:00:31.750 --> 00:00:35.000
-The old call fails because warehouse is now required.
+00:00:31.880 --> 00:00:34.990 line:5%
+One fails.
+The warehouse is now required.
 
-00:00:35.000 --> 00:00:38.000
-Export six MCP tools, six CLI commands and five Skill operations.
+00:00:35.050 --> 00:00:36.930 line:5%
+Export the toolkit,
 
-00:00:38.000 --> 00:00:39.500
-Extract the ZIP on the client machine.
+00:00:36.980 --> 00:00:39.420 line:5%
+then unzip it on your computer.
 
-00:00:39.500 --> 00:00:42.000
-Pick a client and enter the extracted folder.
+00:00:39.460 --> 00:00:42.070 line:5%
+Choose Codex and enter the folder path.
 
-00:00:42.000 --> 00:00:45.250
-Download the Codex configuration. Calls start in preview mode.
+00:00:42.110 --> 00:00:43.590 line:5%
+Download the configuration.
+
+00:00:43.610 --> 00:00:45.250 line:5%
+Calls start in preview mode.
+
+00:00:45.630 --> 00:00:48.500 line:5%
+Try the demo with the sample API.
